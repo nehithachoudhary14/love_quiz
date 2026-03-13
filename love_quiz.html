@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Love Quiz ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffc3a0);
+height:100vh;
+margin:0;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+.container{
+text-align:center;
+background:white;
+padding:40px;
+border-radius:25px;
+box-shadow:0 15px 50px rgba(0,0,0,0.25);
+width:420px;
+position:relative;
+}
+
+h1{
+font-family:'Pacifico',cursive;
+color:#ff2e63;
+}
+
+h2{
+color:#ff4d79;
+}
+
+input{
+padding:12px;
+border-radius:20px;
+border:1px solid #ddd;
+width:70%;
+font-size:16px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+margin:10px;
+cursor:pointer;
+font-size:16px;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+.option{
+background:#ff6f91;
+color:white;
+}
+
+.option:hover{
+background:#ff3f6c;
+}
+
+#yesBtn{
+background:#ff2e63;
+color:white;
+font-size:18px;
+}
+
+#noBtn{
+background:#999;
+color:white;
+position:relative;
+}
+
+#sadText{
+color:#ff2e63;
+font-weight:bold;
+display:none;
+}
+
+#successPage{
+display:none;
+}
+
+.buttons{
+display:flex;
+justify-content:center;
+gap:20px;
+}
+
+.heart{
+position:absolute;
+color:#ff2e63;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+100%{transform:translateY(-900px)}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="namePage">
+<h1>💖 Love Quiz 💖</h1>
+<p>Enter your name</p>
+<input id="nameInput" placeholder="Your Name">
+<br><br>
+<button onclick="startQuiz()">Start ❤️</button>
+</div>
+
+<div id="welcomePage" style="display:none">
+<h1 id="welcomeText"></h1>
+<button onclick="beginQuestions()">Start Quiz 💘</button>
+</div>
+
+<div id="quizPage" style="display:none">
+<h2 id="question"></h2>
+<div id="options"></div>
+</div>
+
+<div id="finalPage" style="display:none">
+<h2>Will you be my life partner? 💍</h2>
+
+<div class="buttons">
+<button id="yesBtn" onclick="yesClicked()">YES ❤️</button>
+<button id="noBtn">NO 😢</button>
+</div>
+
+<p id="sadText">🥺 Think again...</p>
+</div>
+
+<div id="successPage">
+<h1 id="loveMessage"></h1>
+<h2 id="foreverText"></h2>
+</div>
+
+</div>
+
+<script>
+
+let personName=""
+
+let questions=[
+
+{
+q:"Who loves the other person more?",
+options:["You ❤️","Me ❤️"]
+},
+
+{
+q:"Who is the cutest?",
+options:["You 😍","Me 😘"]
+},
+
+{
+q:"What should we do forever?",
+options:["Travel together ✈️","Eat together 🍕","Love forever 💞"]
+},
+
+{
+q:"Who misses the other more?",
+options:["You 🥺","Me 🥰"]
+}
+
+]
+
+let current=0
+let noClicked=false
+
+
+function startQuiz(){
+
+personName=document.getElementById("nameInput").value
+
+if(personName==""){
+alert("Enter your name!")
+return
+}
+
+document.getElementById("namePage").style.display="none"
+document.getElementById("welcomePage").style.display="block"
+
+document.getElementById("welcomeText").innerText=
+"Hi "+personName+" baby!!! 💖 Here is the quiz for you"
+
+}
+
+
+function beginQuestions(){
+
+document.getElementById("welcomePage").style.display="none"
+document.getElementById("quizPage").style.display="block"
+
+showQuestion()
+
+}
+
+
+function showQuestion(){
+
+if(current>=questions.length){
+
+document.getElementById("quizPage").style.display="none"
+document.getElementById("finalPage").style.display="block"
+
+return
+}
+
+let q=questions[current]
+
+document.getElementById("question").innerText=q.q
+
+let html=""
+
+q.options.forEach(opt=>{
+html+=`<button class="option" onclick="nextQuestion()">${opt}</button>`
+})
+
+document.getElementById("options").innerHTML=html
+
+}
+
+
+function nextQuestion(){
+current++
+showQuestion()
+}
+
+
+function yesClicked(){
+
+document.getElementById("finalPage").style.display="none"
+document.getElementById("successPage").style.display="block"
+
+document.getElementById("loveMessage").innerText =
+"❤️ I LOVE YOU " + personName + " ❤️"
+
+document.getElementById("foreverText").innerText =
+"Forever with you " + personName + " 💞"
+
+}
+
+
+let noBtn=document.getElementById("noBtn")
+
+noBtn.addEventListener("click",()=>{
+
+document.getElementById("sadText").style.display="block"
+
+noClicked=true
+
+})
+
+
+noBtn.addEventListener("mouseover",()=>{
+
+if(noClicked){
+
+let x=Math.random()*200-100
+let y=Math.random()*200-100
+
+noBtn.style.transform=`translate(${x}px,${y}px)`
+
+}
+
+})
+
+
+function createHeart(){
+
+let heart=document.createElement("div")
+
+heart.classList.add("heart")
+
+heart.innerHTML="❤️"
+
+heart.style.left=Math.random()*100+"vw"
+
+heart.style.fontSize=(Math.random()*20+10)+"px"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>{
+heart.remove()
+},5000)
+
+}
+
+setInterval(createHeart,350)
+
+</script>
+
+</body>
+</html>
